@@ -1,2 +1,14 @@
-# Tsukihime-arcueid-date-ita
+# TSUKIHIME - A PIECE OF BLUE GLASS MOON (REMAKE)
 Traduzione Italiana di Tsukihime Remake (arcueid.date)
+
+### Questa é una patch italiana ML (gpt 6.0 luna altissimo ragionamento)  revisionata e controllata da me. La patch é basata su quella inglese di **Tsukihimates**.
+
+Il lavoro è stato controllato più volte su:
+* Concordanze maschili/femminili con articoli e pronomi
+* Terminologia del Nasuverse adattata e uniformata
+* Senso logico delle frasi e ripristino delle parti ammorbidite o censurate automaticamente
+* Corrispondenza 1:1 delle stringhe con il testo originale e controllo dei marker del motore grafico
+
+> **Attenzione spoiler:** Se consulti la **Bibbia** o la **scheda personaggi**, fermati al glossario e non leggere la scheda personaggi se vuoi evitare anticipazioni sulla trama.
+
+
