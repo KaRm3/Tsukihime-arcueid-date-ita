@@ -16,7 +16,7 @@ Il lavoro è stato controllato più volte su:
 4. Selezionate la cartella del gioco e cliccate su installa patch ita.
 
 ## Installazione manuale (Windows)
-1. **Scarica i file del progetto:** scarica la repository come archivio ZIP da GitHub (tramite il pulsante **Code** -> **Download ZIP**) ed estraila sul PC, oppure scarica i file della patch dalla sezione **Releases**.
+1. **Scarica i file del progetto:** scarica la repository come archivio ZIP da GitHub (tramite il pulsante **Code** -> **Download ZIP**) ed estraila sul PC.
 2. **Apri la cartella del gioco** (dove si trova `Tsukihime.exe`).
 3. **Copia la traduzione:** entra in `resources`, poi `www`, poi `assets` e incolla qui dentro la cartella `it` (quella con `text.json` e `index.json`). Se Windows chiede di unire o sostituire, conferma.
 4. **Attiva la lingua nel menu:**
