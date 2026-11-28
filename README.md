@@ -16,14 +16,15 @@ Il lavoro è stato controllato più volte su:
 4. Selezionate la cartella del gioco e cliccate su installa patch ita.
 
 ## Installazione manuale (Windows)
-1. **Apri la cartella del gioco** (dove si trova `Tsukihime.exe`).
-2. **Copia la traduzione:** entra in `resources`, poi `www`, poi `assets` e incolla qui dentro la cartella `it` (quella con `text.json` e `index.json`). Se Windows chiede di unire o sostituire, conferma.
-3. **Attiva la lingua nel menu:**
+1. **Scarica i file del progetto:** scarica la repository come archivio ZIP da GitHub (tramite il pulsante **Code** -> **Download ZIP**) ed estraila sul PC, oppure scarica i file della patch dalla sezione **Releases**.
+2. **Apri la cartella del gioco** (dove si trova `Tsukihime.exe`).
+3. **Copia la traduzione:** entra in `resources`, poi `www`, poi `assets` e incolla qui dentro la cartella `it` (quella con `text.json` e `index.json`). Se Windows chiede di unire o sostituire, conferma.
+4. **Attiva la lingua nel menu:**
    * Fai una copia di backup di `resources\www\js\languages.js`.
    * Aprilo con **Blocco note**.
    * Cerca `/* languages: */` e incolla il contenuto di `language_entry_it.json` dentro l'elenco delle lingue, separando le voci con una virgola `,` come le altre.
    * Salva (`Ctrl + S`).
-4. **Avvia il gioco**, apri **LANGUAGE** e seleziona **ITALIANO**.
+5. **Avvia il gioco**, apri **LANGUAGE** e seleziona **ITALIANO**.
 
 > **Se l'italiano non compare:** premi `Win + R`, incolla `%APPDATA%\Tsukihime\update` e dai Invio: se la cartella esiste, potrebbe nascondere i file locali del gioco.
 
