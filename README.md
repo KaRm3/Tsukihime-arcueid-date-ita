@@ -10,5 +10,6 @@ Il lavoro è stato controllato più volte su:
 * Corrispondenza 1:1 delle stringhe con il testo originale e controllo dei marker del motore grafico
 
 > **Attenzione spoiler:** Se consulti la **Bibbia** o la **scheda personaggi**, fermati al glossario e non leggere la scheda personaggi se vuoi evitare anticipazioni sulla trama.
+
 https://github.com/KaRm3/Tsukihime-arcueid-date-ita/blob/main/bibbia_traduzione.txt
 
