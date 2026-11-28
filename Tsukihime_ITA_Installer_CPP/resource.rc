@@ -1,0 +1,9 @@
+#include <windows.h>
+
+// Manifest per Common Controls v6 e DPI awareness (Windows 10/11)
+1 RT_MANIFEST "app.manifest"
+
+// Se compilato con -DEMBED_PAYLOAD, integra direttamente la traduzione nell'EXE standalone
+#ifdef EMBED_PAYLOAD
+101 RCDATA "payload_text.json"
+#endif
