@@ -1,0 +1,13 @@
+{
+  "code": "it",
+  "plate": "ITALIANO",
+  "name": "Italian",
+  "row": "Traduzione italiana amatoriale.",
+  "start": "The game starts in ITALIANO.",
+  "layers": [
+    "it"
+  ],
+  "scripts": "en",
+  "html": "it",
+  "device": true
+}
