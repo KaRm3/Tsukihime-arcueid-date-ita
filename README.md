@@ -1,7 +1,7 @@
 # TSUKIHIME - A PIECE OF BLUE GLASS MOON (REMAKE)
 Traduzione Italiana di Tsukihime Remake (arcueid.date)
 
-### Questa é una patch italiana MTL (gpt 6.0 luna altissimo ragionamento)  revisionata e controllata da me. La patch é basata su quella inglese di **Tsukihimates**.
+### Questa é una patch italiana MTL (gpt 6.0 luna altissimo ragionamento)  revisionata e controllata da me totalmente a mano. La patch é basata su quella inglese di **Tsukihimates**.
 
 Il lavoro è stato controllato più volte su:
 * Concordanze maschili/femminili con articoli e pronomi
