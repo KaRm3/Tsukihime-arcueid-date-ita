@@ -32,7 +32,7 @@ Il lavoro è stato controllato più volte su:
 
 **NON AGGIORNATE IL GIOCO ! POTREBBE ROMPERE LA PATCH**
 
-> **Attenzione spoiler:** Se consulti la **Bibbia** o la **scheda personaggi**, fermati al glossario e non leggere la scheda personaggi se vuoi evitare anticipazioni sulla trama.
+> **Attenzione spoiler:** Se consulti la **Il Glossario** o la **scheda personaggi**, fermati al glossario e non leggere la scheda personaggi se vuoi evitare anticipazioni sulla trama.
 
 https://github.com/KaRm3/Tsukihime-arcueid-date-ita/blob/main/glossario.txt
 
