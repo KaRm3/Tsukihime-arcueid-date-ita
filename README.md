@@ -13,7 +13,7 @@ Il lavoro è stato controllato più volte su:
 
 ## Installazione 
 1. Installare il gioco da **arcueid.date**, andando sulla sezione download.
-2. Scaricare l'installer della patch ( https://github.com/KaRm3/Tsukihime-arcueid-date-ita/releases/tag/Transl1.0 ).
+2. Scaricare l'installer della patch ( https://github.com/KaRm3/Tsukihime-arcueid-date-ita/releases/tag/Transl1.1 ).
 3. Avviate l'installer (.exe).
 4. Selezionate la cartella del gioco e cliccate su installa patch ita.
 
