@@ -3,6 +3,8 @@ Traduzione Italiana di Tsukihime Remake (arcueid.date)
 
 > **Avviso:** VERSIONE 1.1 PUBBLICATA, ora dovrebbe essere tutto pressoché perfetto, se trovate altri errori ed imperfezioni contattatemi !
 
+> **Avviso:** Per ora l'introduzione non é tradotta, ciò non impatta la fruizione dell'opera in italiano, successivamente questa cosa verrà risolta.
+
 ### Questa é una patch italiana MTL (gpt 6.0 luna altissimo ragionamento)  revisionata e controllata da me totalmente a mano. La patch é basata su quella inglese di **Tsukihimates**.
 
 Il lavoro è stato controllato più volte su:
