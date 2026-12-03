@@ -18,17 +18,19 @@ Il lavoro è stato controllato più volte su:
 2. Scaricare l'installer della patch ( https://github.com/KaRm3/Tsukihime-arcueid-date-ita/releases/tag/Transl1.1 ).
 3. Avviate l'installer (.exe).
 4. Selezionate la cartella del gioco e cliccate su installa patch ita.
+5. 
+### Installazione manuale
 
-## Installazione manuale (Windows)
-1. **Scarica i file del progetto:** scarica la repository come archivio ZIP da GitHub (tramite il pulsante **Code** -> **Download ZIP**) ed estraila sul PC.
-2. **Apri la cartella del gioco** (dove si trova `Tsukihime.exe`).
-3. **Copia la traduzione:** entra in `resources`, poi `www`, poi `assets` e incolla qui dentro la cartella `it` (quella con `text.json` e `index.json`). Se Windows chiede di unire o sostituire, conferma.
-4. **Attiva la lingua nel menu:**
-   * Fai una copia di backup di `resources\www\js\languages.js`.
-   * Aprilo con **Blocco note**.
-   * Cerca `/* languages: */` e incolla il contenuto di `language_entry_it.json` dentro l'elenco delle lingue, separando le voci con una virgola `,` come le altre.
-   * Salva (`Ctrl + S`).
-5. **Avvia il gioco**, apri **LANGUAGE** e seleziona **ITALIANO**.
+> **Consiglio:** se preferisci evitare i passaggi manuali, scarica l'eseguibile `Tsukihime_ITA_Installer.exe` dalla sezione **Releases** (crea automaticamente i backup e gestisce anche la disinstallazione).
+
+1. **Scarica i file del progetto:** scarica la repository come archivio ZIP da GitHub (`Code` → `Download ZIP`) ed estraila sul PC.
+2. **Apri la cartella del gioco:** individua la cartella principale dove si trova `Tsukihime.exe`.
+3. *(Consigliato)* **Crea un backup:** copia da parte la cartella `resources\www\js` del gioco, così da poter ripristinare facilmente i file originali in futuro.
+4. **Copia la traduzione:** dalla cartella estratta, copia la cartella **`resources`** e incollala direttamente nella cartella principale del gioco (accanto a `Tsukihime.exe`). Quando Windows chiede di unire le cartelle e sostituire i file esistenti, conferma.
+   * Questo copierà automaticamente i testi (`assets\it\`), le grafiche dei menu in italiano e gli script dell'interfaccia aggiornati (incluso `languages.js` già configurato).
+5. **Avvia il gioco:** apri `Tsukihime.exe`, vai su **LANGUAGE** e seleziona **ITALIANO**.
+
+> **Nota:** evita di cliccare su *Check for Updates* nel gioco, poiché eventuali aggiornamenti in `%APPDATA%\Tsukihime\update` potrebbero sovrascrivere la patch..
 
 > **Se l'italiano non compare:** premi `Win + R`, incolla `%APPDATA%\Tsukihime\update` e dai Invio: se la cartella esiste, potrebbe nascondere i file locali del gioco.
 
