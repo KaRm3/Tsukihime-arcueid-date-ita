@@ -32,8 +32,6 @@ Il lavoro è stato controllato più volte su:
 
 > **Nota:** evita di cliccare su *Check for Updates* nel gioco, poiché eventuali aggiornamenti in `%APPDATA%\Tsukihime\update` potrebbero sovrascrivere la patch..
 
-> **Se l'italiano non compare:** premi `Win + R`, incolla `%APPDATA%\Tsukihime\update` e dai Invio: se la cartella esiste, potrebbe nascondere i file locali del gioco.
-
 **NON AGGIORNATE IL GIOCO ! POTREBBE ROMPERE LA PATCH**
 
 > **Attenzione spoiler:** Se consulti la **Il Glossario** o la **scheda personaggi**, fermati al glossario e non leggere la scheda personaggi se vuoi evitare anticipazioni sulla trama.
