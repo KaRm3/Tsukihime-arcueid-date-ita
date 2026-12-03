@@ -1,0 +1,8 @@
+﻿*.exe
+*.o
+*.res
+*.obj
+*.bak
+payload_bundle.bin
+payload_text.json
+backups_it/
