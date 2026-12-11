@@ -1,0 +1,545 @@
+{
+  "fps": 30,
+  "frames": 11529,
+  "style": {
+    "size": 48,
+    "top": 915,
+    "stroke": 3,
+    "weight": 700
+  },
+  "subs": [
+    {
+      "start": 44,
+      "end": 208,
+      "text": "All'improvviso, mi sveglio."
+    },
+    {
+      "start": 252,
+      "end": 315,
+      "text": "Stanotte è buio pesto."
+    },
+    {
+      "start": 317,
+      "end": 382,
+      "text": "In casa non c'è nessuno."
+    },
+    {
+      "start": 451,
+      "end": 519,
+      "text": "L'odore familiare del tatami e della carta shoji."
+    },
+    {
+      "start": 523,
+      "end": 606,
+      "text": "Un cielo intarsiato di un mosaico di stelle."
+    },
+    {
+      "start": 610,
+      "end": 740,
+      "text": "Negli angoli della stanza, vecchie ombre ristagnano come melma."
+    },
+    {
+      "start": 817,
+      "end": 928,
+      "text": "In quel silenzio di morte, riaffiora il passato."
+    },
+    {
+      "start": 944,
+      "end": 1076,
+      "text": "I sogni che facevo erano tutti dei 'se'."
+    },
+    {
+      "start": 1082,
+      "end": 1124,
+      "text": "Per esempio―――"
+    },
+    {
+      "start": 2234,
+      "end": 2325,
+      "text": "La notte sprofonda sempre più."
+    },
+    {
+      "start": 2325,
+      "end": 2462,
+      "text": "Sono sicuro che ormai in casa non sia rimasta anima viva."
+    },
+    {
+      "start": 2522,
+      "end": 2591,
+      "text": "Ho paura di restare solo."
+    },
+    {
+      "start": 2591,
+      "end": 2651,
+      "text": "Voglio rivedere tutti."
+    },
+    {
+      "start": 2675,
+      "end": 2745,
+      "text": "Così, tutto solo, esco in giardino."
+    },
+    {
+      "start": 2891,
+      "end": 3022,
+      "text": "Haa... Ogni volta che espiro, il fiato mi si fa bianco."
+    },
+    {
+      "start": 3022,
+      "end": 3176,
+      "text": "Il giardino è gelido. Così freddo che\nmi fanno male i polpastrelli."
+    },
+    {
+      "start": 3176,
+      "end": 3224,
+      "text": "Stelle gelate."
+    },
+    {
+      "start": 3224,
+      "end": 3269,
+      "text": "Buio profondo."
+    },
+    {
+      "start": 3269,
+      "end": 3396,
+      "text": "La luce fredda che illumina malinconicamente il mondo."
+    },
+    {
+      "start": 3416,
+      "end": 3491,
+      "text": "Il giardino della residenza è vastissimo."
+    },
+    {
+      "start": 3502,
+      "end": 3599,
+      "text": "Avvolto da un buio profondo."
+    },
+    {
+      "start": 3599,
+      "end": 3704,
+      "text": "Gli alberi del bosco sono neri. Neri come la pece."
+    },
+    {
+      "start": 3704,
+      "end": 3793,
+      "text": "Sembrano un'enorme tenda."
+    },
+    {
+      "start": 3826,
+      "end": 3901,
+      "text": "Quasi fosse una specie di teatro."
+    },
+    {
+      "start": 3964,
+      "end": 4078,
+      "text": "Con un fruscio, si apre una finestra\ntra le cime degli alberi."
+    },
+    {
+      "start": 4359,
+      "end": 4450,
+      "text": "In lontananza si odono suoni indistinti di ogni genere."
+    },
+    {
+      "start": 4450,
+      "end": 4538,
+      "text": "Nel cuore di quell'immensa tenda nera."
+    },
+    {
+      "start": 4538,
+      "end": 4666,
+      "text": "Sento tutti divertirsi nel bosco."
+    },
+    {
+      "start": 4715,
+      "end": 4772,
+      "text": "Ma la tenda non si è ancora aperta."
+    },
+    {
+      "start": 4831,
+      "end": 4872,
+      "text": "Non riesco più a trattenermi..."
+    },
+    {
+      "start": 4887,
+      "end": 4966,
+      "text": "Entro nel bosco."
+    },
+    {
+      "start": 5059,
+      "end": 5128,
+      "text": "È davvero buio."
+    },
+    {
+      "start": 5136,
+      "end": 5261,
+      "text": "Il bosco è così fitto che qui non\narriva neppure la luce fredda."
+    },
+    {
+      "start": 5276,
+      "end": 5323,
+      "text": "Tanti suoni."
+    },
+    {
+      "start": 5336,
+      "end": 5400,
+      "text": "Tante cose."
+    },
+    {
+      "start": 5400,
+      "end": 5511,
+      "text": "Ma è così buio che non riesco a distinguere nulla."
+    },
+    {
+      "start": 5511,
+      "end": 5663,
+      "text": "È così buio che non mi accorgerei nemmeno\ndi passare accanto a qualcuno."
+    },
+    {
+      "start": 5753,
+      "end": 5824,
+      "text": "Mi pare di aver sentito qualcuno chiamarmi."
+    },
+    {
+      "start": 5849,
+      "end": 5915,
+      "text": "Mi addentro nel bosco."
+    },
+    {
+      "start": 6036,
+      "end": 6108,
+      "text": "Dopo aver oltrepassato il velo degli alberi―――"
+    },
+    {
+      "start": 6119,
+      "end": 6225,
+      "text": "Vedo tutti riuniti in una radura, ad aspettarmi."
+    },
+    {
+      "start": 6304,
+      "end": 6345,
+      "text": "―――Non capisco."
+    },
+    {
+      "start": 6445,
+      "end": 6550,
+      "text": "Dall'altra parte emerge uno sconosciuto."
+    },
+    {
+      "start": 6550,
+      "end": 6620,
+      "text": "Mi si avvicina, con un'arma in mano."
+    },
+    {
+      "start": 6620,
+      "end": 6760,
+      "text": "Sembra voler fare a pezzi anche me,\ncome ha fatto con tutti gli altri."
+    },
+    {
+      "start": 6772,
+      "end": 6848,
+      "text": "―――Davvero... non capisco."
+    },
+    {
+      "start": 6901,
+      "end": 6967,
+      "text": "Lo fisso con lo sguardo vuoto."
+    },
+    {
+      "start": 6994,
+      "end": 7102,
+      "text": "Senza sapere cosa fare, non posso che\naspettare che quell'arma mi raggiunga."
+    },
+    {
+      "start": 7106,
+      "end": 7290,
+      "text": "Ma all'ultimo istante qualcuno mi si para davanti."
+    },
+    {
+      "start": 7341,
+      "end": 7465,
+      "text": "E al posto mio, la sua figura viene fatta a brandelli.\n―――Sono solo un bambino, quindi... non capisco bene."
+    },
+    {
+      "start": 7520,
+      "end": 7653,
+      "text": "Splat."
+    },
+    {
+      "start": 7653,
+      "end": 7720,
+      "text": "Qualcosa di caldo mi colpisce il viso."
+    },
+    {
+      "start": 7720,
+      "end": 7794,
+      "text": "Rosso."
+    },
+    {
+      "start": 7794,
+      "end": 7910,
+      "text": "Rosso e bagnato, come succo di pomodoro."
+    },
+    {
+      "start": 7998,
+      "end": 8095,
+      "text": "Non capisco bene cosa stia succedendo..."
+    },
+    {
+      "start": 8095,
+      "end": 8155,
+      "text": "So solo che ho freddo."
+    },
+    {
+      "start": 8155,
+      "end": 8266,
+      "text": "Mi sembra di stare per piangere."
+    },
+    {
+      "start": 8332,
+      "end": 8396,
+      "text": "Non voglio guardare il bosco, perché è nero."
+    },
+    {
+      "start": 8422,
+      "end": 8489,
+      "text": "Non voglio guardare per terra, perché è rosso."
+    },
+    {
+      "start": 8533,
+      "end": 8665,
+      "text": "Così alzo lo sguardo al cielo."
+    },
+    {
+      "start": 8767,
+      "end": 8850,
+      "text": "Il rosso scarlatto e caldo mi invade la vista."
+    },
+    {
+      "start": 8887,
+      "end": 8969,
+      "text": "Penetra fin dentro le orbite."
+    },
+    {
+      "start": 8997,
+      "end": 9056,
+      "text": "Ma non mi dà affatto fastidio."
+    },
+    {
+      "start": 9098,
+      "end": 9229,
+      "text": "Nel cielo notturno c'è un'unica luna, solitaria."
+    },
+    {
+      "start": 9278,
+      "end": 9448,
+      "text": "Quello sconosciuto... è―――\nStavolta viene a fare a pezzi anche me."
+    },
+    {
+      "start": 9448,
+      "end": 9508,
+      "text": "Il rumore dei suoi passi si avvicina a poco a poco."
+    },
+    {
+      "start": 9508,
+      "end": 9573,
+      "text": "Eppure non me ne rendo conto―――"
+    },
+    {
+      "start": 9594,
+      "end": 9687,
+      "text": "Non faccio altro che fissare con lo sguardo\nvuoto il velo azzurro sopra di me."
+    },
+    {
+      "start": 9722,
+      "end": 9777,
+      "text": "È così misterioso..."
+    },
+    {
+      "start": 9798,
+      "end": 9895,
+      "text": "Non so perché non me ne sia accorto prima."
+    },
+    {
+      "start": 9994,
+      "end": 10055,
+      "text": "Ah... la luna è così―――"
+    },
+    {
+      "start": 10055,
+      "end": 10110,
+      "text": "Prima che me ne renda conto, lo sconosciuto è davanti a me."
+    },
+    {
+      "start": 10110,
+      "end": 10160,
+      "text": "Senza fare rumore, una fitta mi attraversa."
+    },
+    {
+      "start": 10160,
+      "end": 10210,
+      "text": "Si propaga dal centro del petto."
+    },
+    {
+      "start": 10210,
+      "end": 10270,
+      "text": "Come un velo che si apre e danza."
+    },
+    {
+      "start": 10270,
+      "end": 10330,
+      "text": "Non vedo più nulla."
+    },
+    {
+      "start": 10349,
+      "end": 10426,
+      "text": "Il mondo scompare a poco a poco."
+    },
+    {
+      "start": 10467,
+      "end": 10573,
+      "text": "Eppure, in mezzo a tutto questo,\nbrilla ancora di una bellezza incantevole."
+    },
+    {
+      "start": 11058,
+      "end": 11155,
+      "text": "Ah... non me n'ero accorto."
+    },
+    {
+      "start": 11200,
+      "end": 11257,
+      "text": "La luna..."
+    },
+    {
+      "start": 11283,
+      "end": 11406,
+      "text": "Stanotte è così... bella..."
+    }
+  ],
+  "inPicture": [
+    {
+      "start": 8860,
+      "full": 8900,
+      "out": 9500,
+      "end": 9540,
+      "x": 690,
+      "y": 125,
+      "text": "―――La volta celeste che sigilla il cosmo."
+    },
+    {
+      "start": 8860,
+      "full": 8900,
+      "out": 9500,
+      "end": 9540,
+      "x": 690,
+      "y": 485,
+      "text": "―――Il volto bianco che sboccia di notte."
+    },
+    {
+      "start": 9278,
+      "full": 9340,
+      "out": 9500,
+      "end": 9540,
+      "x": 690,
+      "y": 845,
+      "text": "―――Un corpo celeste che cade con sublime grazia."
+    },
+    {
+      "start": 1169,
+      "full": 1305,
+      "out": 2080,
+      "end": 2132,
+      "x": 1240,
+      "y": 245,
+      "size": 28,
+      "width": 620,
+      "align": "right",
+      "text": "Se il cielo fosse stato nuvoloso."
+    },
+    {
+      "start": 1325,
+      "full": 1460,
+      "out": 2080,
+      "end": 2132,
+      "x": 1240,
+      "y": 390,
+      "size": 28,
+      "width": 620,
+      "align": "right",
+      "text": "Se te ne fossi accorto un po' prima."
+    },
+    {
+      "start": 1490,
+      "full": 1646,
+      "out": 2080,
+      "end": 2132,
+      "x": 1240,
+      "y": 535,
+      "size": 28,
+      "width": 620,
+      "align": "right",
+      "text": "Se lui non si fosse indebolito."
+    },
+    {
+      "start": 1662,
+      "full": 1809,
+      "out": 2080,
+      "end": 2132,
+      "x": 1240,
+      "y": 680,
+      "size": 28,
+      "width": 620,
+      "align": "right",
+      "text": "Se non fossi mai nato."
+    },
+    {
+      "start": 1820,
+      "full": 2132,
+      "end": 2132,
+      "x": 1240,
+      "y": 956,
+      "size": 24,
+      "width": 620,
+      "align": "right",
+      "text": "E poi, se――tu non ti fossi svegliato qui.",
+      "color": "#36559a"
+    },
+    {
+      "start": 7653,
+      "full": 7690,
+      "out": 7950,
+      "end": 8000,
+      "x": 1320,
+      "y": 245,
+      "size": 24,
+      "width": 540,
+      "align": "right",
+      "color": "#ffd0d0",
+      "text": "Una persona fatta a pezzi."
+    },
+    {
+      "start": 7693,
+      "full": 7768,
+      "out": 7950,
+      "end": 8000,
+      "x": 1320,
+      "y": 315,
+      "size": 24,
+      "width": 540,
+      "align": "right",
+      "color": "#ffd0d0",
+      "text": "La persona che chiamavo 'mamma'."
+    },
+    {
+      "start": 7794,
+      "full": 7840,
+      "out": 7950,
+      "end": 8000,
+      "x": 1320,
+      "y": 385,
+      "size": 24,
+      "width": 540,
+      "align": "right",
+      "color": "#ffd0d0",
+      "text": "Da quel momento, non avrebbe mai più\nchiamato il mio nome."
+    }
+  ]
+}

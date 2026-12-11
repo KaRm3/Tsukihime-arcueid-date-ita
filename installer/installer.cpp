@@ -543,6 +543,64 @@ static std::wstring AutoDetectGameRoot() {
 }
 
 // ============================================================================
+
+// Patching style.css (append/remove Italian prologue subtitle rules)
+static const char* kStyleItBegin = "/* Italian subtitles for the prologue movie. */";
+static const char* kStyleItBlock =
+    "\n/* Italian subtitles for the prologue movie. */\n"
+    "html[lang=\"it\"] #movie-subs .sub { font-family: var(--story-font); letter-spacing: 0; }\n"
+    "html[lang=\"it\"] #movie-subs .pic { color: #b8c8e8; font-family: var(--story-font); font-size: 42px; letter-spacing: 0; }\n";
+
+static bool PatchStyleCss(const fs::path& cssPath, std::wstring& statusMsg) {
+    std::error_code ec;
+    if (!fs::is_regular_file(cssPath, ec)) {
+        statusMsg = L"style.css non trovato (regole sottotitoli saltate).";
+        return true;
+    }
+    std::ifstream in(cssPath, std::ios::binary);
+    if (!in) {
+        statusMsg = L"Impossibile leggere style.css.";
+        return false;
+    }
+    std::string content((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+    in.close();
+    if (content.find("html[lang=\"it\"] #movie-subs") != std::string::npos) {
+        statusMsg = L"style.css contiene gia le regole per i sottotitoli italiani.";
+        return true;
+    }
+    if (!content.empty() && content.back() != '\n') content.push_back('\n');
+    content += kStyleItBlock;
+    std::ofstream out(cssPath, std::ios::binary | std::ios::trunc);
+    if (!out || !out.write(content.data(), static_cast<std::streamsize>(content.size()))) {
+        statusMsg = L"Errore durante la scrittura di style.css.";
+        return false;
+    }
+    statusMsg = L"Regole sottotitoli italiani aggiunte a style.css.";
+    return true;
+}
+
+static bool RemoveItalianFromStyleCss(const fs::path& cssPath) {
+    std::error_code ec;
+    if (!fs::is_regular_file(cssPath, ec)) return true;
+    std::ifstream in(cssPath, std::ios::binary);
+    if (!in) return false;
+    std::string content((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+    in.close();
+    size_t pos = content.find(kStyleItBegin);
+    if (pos == std::string::npos) return true;
+    size_t end = content.find("#movie-subs .pic", pos);
+    if (end != std::string::npos) {
+        size_t nl = content.find('\n', end);
+        end = (nl == std::string::npos) ? content.size() : nl + 1;
+    } else {
+        end = content.size();
+    }
+    while (pos > 0 && (content[pos - 1] == '\n' || content[pos - 1] == '\r')) --pos;
+    std::string rebuilt = content.substr(0, pos) + "\n" + content.substr(end);
+    std::ofstream out(cssPath, std::ios::binary | std::ios::trunc);
+    return static_cast<bool>(out && out.write(rebuilt.data(), static_cast<std::streamsize>(rebuilt.size())));
+}
+
 // Patching js\languages.js (JSON-safe between /* languages: */ marks)
 // ============================================================================
 static const char* kItalianRow =
@@ -853,6 +911,12 @@ static void RunInstallWorker(std::wstring gameRootStr, bool disableUpdate, bool 
         return;
     }
     PostLog(L"[OK] " + langMsg);
+    std::wstring cssMsg;
+    if (!PatchStyleCss(www / L"style.css", cssMsg)) {
+        PostLog(L"[AVVISO] " + cssMsg);
+    } else {
+        PostLog(L"[OK] " + cssMsg);
+    }
 
     // 6. Disable %APPDATA%\Tsukihime\update if requested
     if (disableUpdate) {
@@ -918,6 +982,12 @@ static void RunUninstallWorker(std::wstring gameRootStr) {
         } else {
             PostLog(L"[AVVISO] Impossibile aggiornare js\\languages.js automaticamente.");
         }
+    }
+
+    if (RemoveItalianFromStyleCss(www / L"style.css")) {
+        PostLog(L"[OK] Regole sottotitoli italiani rimosse da style.css.");
+    } else {
+        PostLog(L"[AVVISO] Impossibile aggiornare style.css automaticamente.");
     }
 
     PostProgress(85, L"Ripristino script originali in js\\...");
