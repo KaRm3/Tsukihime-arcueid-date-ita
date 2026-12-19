@@ -1,4 +1,4 @@
-﻿param(
+param(
     [string]$GameRoot = "",
     [switch]$ExternalOnly
 )
@@ -12,7 +12,7 @@ $bundleFile = Join-Path $PSScriptRoot "payload_bundle.bin"
 $root = $null
 foreach ($c in @(
     $GameRoot,
-    "C:\Users\menal\Downloads\Tsukihime-win-x64",
+    (Join-Path (Split-Path $PSScriptRoot -Parent) "Tsukihime-win-x64"),
     (Split-Path $PSScriptRoot -Parent),
     $PSScriptRoot
 )) {
@@ -131,7 +131,22 @@ if ($gpp -and $windres) {
         "installer.cpp", $resObj, "-o", $outExe,
         "-luser32", "-lgdi32", "-lcomctl32", "-lole32", "-luuid", "-lshell32", "-ldwmapi"
     )
-    & g++ @gppArgs
+    # Il manifesto dell'app e' gia' incluso in resource.rc.
+    $specs = & g++ -dumpspecs
+    $endIndex = [array]::IndexOf($specs, '*endfile:')
+    $defaultManifest = '%{!shared:%:if-exists(default-manifest.o%s)}'
+    $customSpecs = $null
+    if ($endIndex -ge 0 -and $specs[$endIndex+1].Contains($defaultManifest)) {
+        $customSpecs = [IO.Path]::GetTempFileName()
+        $endRule = $specs[$endIndex+1].Replace($defaultManifest, '')
+        [IO.File]::WriteAllText($customSpecs, "*endfile:`n$endRule`n`n", [Text.Encoding]::ASCII)
+        $gppArgs = @("-specs=$customSpecs") + $gppArgs
+    }
+    try {
+        & g++ @gppArgs
+    } finally {
+        if ($customSpecs) { Remove-Item -LiteralPath $customSpecs }
+    }
     if ($LASTEXITCODE -ne 0) { throw "g++ fallito." }
 
     Remove-Item -LiteralPath $resObj -ErrorAction SilentlyContinue
