@@ -12,7 +12,7 @@ Traduzione Italiana di Tsukihime Remake (arcueid.date)
 >
 > **[Scarica l'ultima versione dell'installer](https://github.com/KaRm3/Tsukihime-arcueid-date-ita/releases/latest)**
 
-### Questa é una patch italiana MTL (gpt 6.0 luna altissimo ragionamento), revisionata con GPT Astra 6.3 e Claude Opus 5.6 e controllata da me. La patch é basata su quella inglese di **Tsukihimates**.
+### Questa é una patch italiana MTL (gpt 6.0 luna altissimo ragionamento), revisionata con GPT Astra 6.3 e Claude Opus 5.6 e controllata da me. La patch é basata su quella inglese di **Tsukihimates**, successivamente minuziosamente revisionata sul giapponese.
 
 Il lavoro è stato controllato più volte su:
 * Concordanze maschili/femminili con articoli e pronomi
