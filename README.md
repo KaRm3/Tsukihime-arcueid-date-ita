@@ -1,9 +1,18 @@
 # TSUKIHIME - A PIECE OF BLUE GLASS MOON (REMAKE)
 Traduzione Italiana di Tsukihime Remake (arcueid.date)
 
-> **Avviso:** VERSIONE 1.4 PUBBLICATA é in corso una revisione manuale per migliorare la scorrevolezza della prosa e per eliminare alcuni calchi inglesi, i primi 5 giorni e la route di arcueid sono nella loro versione definitiva
+> [!IMPORTANT]
+> ## 🌙 VERSIONE 2.0: traduzione completamente revisionata
+>
+> * **Prologo, route di Ciel e sezione QA:** riletti riga per riga sul giapponese.
+> * **Giorni comuni e route di Arcueid:** rivisti e corretti.
+> * **Elenco dei finali:** ora tradotto in italiano.
+>
+> Revisione svolta con **GPT Astra 6.3** e **Claude Opus 5.6**, sotto la mia supervisione.
+>
+> **[Scarica l'ultima versione dell'installer](https://github.com/KaRm3/Tsukihime-arcueid-date-ita/releases/latest)**
 
-### Questa é una patch italiana MTL (gpt 6.0 luna altissimo ragionamento)  revisionata e controllata da me totalmente a mano. La patch é basata su quella inglese di **Tsukihimates**.
+### Questa é una patch italiana MTL (gpt 6.0 luna altissimo ragionamento), revisionata con GPT Astra 6.3 e Claude Opus 5.6 e controllata da me. La patch é basata su quella inglese di **Tsukihimates**.
 
 Il lavoro è stato controllato più volte su:
 * Concordanze maschili/femminili con articoli e pronomi
@@ -13,7 +22,7 @@ Il lavoro è stato controllato più volte su:
 
 ## Installazione 
 1. Installare il gioco da **arcueid.date**, andando sulla sezione download.
-2. Scaricare l'installer della patch ( https://github.com/KaRm3/Tsukihime-arcueid-date-ita/releases/tag/Transl1.3 ).
+2. Scaricare l'installer della patch ( https://github.com/KaRm3/Tsukihime-arcueid-date-ita/releases/latest ).
 3. Avviate l'installer (.exe).
 4. Selezionate la cartella del gioco e cliccate su installa patch ita.
 ### Installazione manuale
