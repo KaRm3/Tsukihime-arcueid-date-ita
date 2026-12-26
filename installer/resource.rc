@@ -3,6 +3,9 @@
 // Manifest per Common Controls v6 e DPI awareness (Windows 10/11)
 1 RT_MANIFEST "app.manifest"
 
+// Icona: luna di vetro blu
+101 ICON "app.ico"
+
 // Se compilato con -DEMBED_PAYLOAD, integra direttamente il pacchetto completo nell'EXE standalone
 #ifdef EMBED_PAYLOAD
 102 RCDATA "payload_bundle.bin"

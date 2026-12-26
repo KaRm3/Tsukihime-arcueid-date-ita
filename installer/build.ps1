@@ -131,7 +131,7 @@ if ($gpp -and $windres) {
         "-std=c++17", "-O2", "-Wall", "-Wextra", "-mwindows",
         "-static", "-static-libgcc", "-static-libstdc++",
         "installer.cpp", $resObj, "-o", $outExe,
-        "-luser32", "-lgdi32", "-lcomctl32", "-lole32", "-luuid", "-lshell32", "-ldwmapi"
+        "-luser32", "-lgdi32", "-lcomctl32", "-lole32", "-luuid", "-lshell32", "-ldwmapi", "-lgdiplus"
     )
     # Il manifesto dell'app e' gia' incluso in resource.rc.
     $specs = & g++ -dumpspecs
@@ -175,7 +175,7 @@ if ($cl -and $rc) {
         "/nologo", "/std:c++17", "/O2", "/EHsc", "/MT", "/W4", "/utf-8",
         "installer.cpp", $resFile, "/Fe:$outExe",
         "/link", "/SUBSYSTEM:WINDOWS",
-        "user32.lib", "gdi32.lib", "comctl32.lib", "ole32.lib", "uuid.lib", "shell32.lib", "dwmapi.lib"
+        "user32.lib", "gdi32.lib", "comctl32.lib", "ole32.lib", "uuid.lib", "shell32.lib", "dwmapi.lib", "gdiplus.lib"
     )
     & cl.exe @clArgs
     if ($LASTEXITCODE -ne 0) { throw "cl.exe fallito." }

@@ -11,6 +11,9 @@
 #include <tlhelp32.h>
 #include <dwmapi.h>
 #include <shellapi.h>
+#include <algorithm>
+namespace Gdiplus { using std::min; using std::max; }
+#include <gdiplus.h>
 
 #include <algorithm>
 #include <atomic>
@@ -62,22 +65,22 @@ constexpr UINT WM_APP_PROGRESS = WM_APP + 2;
 constexpr UINT WM_APP_DONE     = WM_APP + 3;
 
 // ============================================================================
-// Color Palette (Tsukihime Midnight & Crimson)
+// Color Palette (Tsukihime: notte, luna di vetro blu, rosso)
 // ============================================================================
-constexpr COLORREF CLR_BG           = RGB(18, 20, 26);
-constexpr COLORREF CLR_HEADER       = RGB(12, 14, 19);
-constexpr COLORREF CLR_CARD         = RGB(27, 31, 42);
-constexpr COLORREF CLR_EDIT_BG      = RGB(14, 16, 22);
-constexpr COLORREF CLR_BORDER       = RGB(48, 56, 74);
-constexpr COLORREF CLR_TEXT         = RGB(232, 236, 244);
-constexpr COLORREF CLR_TEXT_MUTED   = RGB(150, 160, 180);
+constexpr COLORREF CLR_BG           = RGB(10, 13, 26);
+constexpr COLORREF CLR_HEADER       = RGB(6, 9, 24);
+constexpr COLORREF CLR_CARD         = RGB(22, 29, 52);
+constexpr COLORREF CLR_EDIT_BG      = RGB(6, 9, 19);
+constexpr COLORREF CLR_BORDER       = RGB(48, 66, 112);
+constexpr COLORREF CLR_TEXT         = RGB(230, 238, 252);
+constexpr COLORREF CLR_TEXT_MUTED   = RGB(144, 164, 204);
 constexpr COLORREF CLR_ACCENT       = RGB(201, 42, 62);
 constexpr COLORREF CLR_ACCENT_HOVER = RGB(224, 58, 78);
 constexpr COLORREF CLR_ACCENT_PRESS = RGB(166, 30, 48);
-constexpr COLORREF CLR_BTN_SEC      = RGB(34, 40, 54);
-constexpr COLORREF CLR_BTN_SEC_HOV  = RGB(46, 54, 72);
-constexpr COLORREF CLR_BTN_SEC_PRS  = RGB(26, 30, 42);
-constexpr COLORREF CLR_BTN_DISABLED = RGB(36, 39, 48);
+constexpr COLORREF CLR_BTN_SEC      = RGB(20, 29, 56);
+constexpr COLORREF CLR_BTN_SEC_HOV  = RGB(32, 48, 92);
+constexpr COLORREF CLR_BTN_SEC_PRS  = RGB(14, 20, 40);
+constexpr COLORREF CLR_BTN_DISABLED = RGB(24, 28, 42);
 constexpr COLORREF CLR_OK           = RGB(82, 209, 138);
 constexpr COLORREF CLR_WARN         = RGB(242, 184, 75);
 constexpr COLORREF CLR_ERR          = RGB(235, 87, 87);
@@ -159,15 +162,6 @@ static void EnableDpiAwareness() {
         }
     }
     SetProcessDPIAware();
-}
-
-static void DisableVisualTheme(HWND ctrl) {
-    HMODULE hUx = LoadLibraryW(L"uxtheme.dll");
-    if (!hUx) return;
-    using SetThemeFn = HRESULT(WINAPI*)(HWND, LPCWSTR, LPCWSTR);
-    auto fn = reinterpret_cast<SetThemeFn>(GetProcAddress(hUx, "SetWindowTheme"));
-    if (fn) fn(ctrl, L"", L"");
-    FreeLibrary(hUx);
 }
 
 static void ApplyDarkTitleBar(HWND hwnd) {
@@ -1167,11 +1161,24 @@ static void DrawCustomButton(const DRAWITEMSTRUCT* dis) {
         fg = RGB(255, 255, 255);
     } else {
         bg = pressed ? CLR_BTN_SEC_PRS : (hovered ? CLR_BTN_SEC_HOV : CLR_BTN_SEC);
-        brd = hovered ? RGB(82, 94, 120) : CLR_BORDER;
+        brd = hovered ? RGB(143, 188, 255) : CLR_BORDER;
         fg = CLR_TEXT;
     }
 
     FillRoundRect(hdc, rc, S(8), bg, brd);
+    if (!disabled) {
+        // Riflesso "di vetro" sul bordo superiore e taglio rosso sul pulsante principale
+        Gdiplus::Graphics g(hdc);
+        g.SetSmoothingMode(Gdiplus::SmoothingModeAntiAlias);
+        const float w = static_cast<float>(rc.right - rc.left), h = static_cast<float>(rc.bottom - rc.top);
+        Gdiplus::LinearGradientBrush glass(Gdiplus::PointF(0, 0), Gdiplus::PointF(0, h / 2 + 1),
+            Gdiplus::Color(hovered ? 75 : 45, 215, 232, 255), Gdiplus::Color(0, 215, 232, 255));
+        g.FillRectangle(&glass, static_cast<float>(S(4)), 1.0f, w - S(8), h / 2);
+        if (primary) {
+            Gdiplus::Pen cut(Gdiplus::Color(hovered ? 210 : 130, 255, 205, 212), static_cast<float>(S(1)));
+            g.DrawLine(&cut, w - S(30), h - S(3), w - S(12), static_cast<float>(S(3)));
+        }
+    }
 
     wchar_t text[128]{};
     GetWindowTextW(dis->hwndItem, text, 128);
@@ -1194,9 +1201,9 @@ static void DrawCustomCheckbox(const DRAWITEMSTRUCT* dis) {
     int top = (rc.bottom - rc.top - boxSz) / 2;
     RECT box{ rc.left, top, rc.left + boxSz, top + boxSz };
 
-    COLORREF fill = checked ? CLR_ACCENT : CLR_CARD;
-    COLORREF border = checked ? CLR_ACCENT_HOVER : (hovered ? RGB(120, 132, 158) : CLR_BORDER);
-    FillRoundRect(hdc, box, S(5), fill, border);
+    COLORREF fill = checked ? RGB(58, 110, 214) : CLR_CARD;
+    COLORREF border = checked ? RGB(160, 200, 255) : (hovered ? RGB(143, 188, 255) : CLR_BORDER);
+    FillRoundRect(hdc, box, S(9), fill, border);
 
     if (checked) {
         HPEN pen = CreatePen(PS_SOLID, std::max(2, S(2)), RGB(255, 255, 255));
@@ -1219,66 +1226,195 @@ static void DrawCustomCheckbox(const DRAWITEMSTRUCT* dis) {
     SelectObject(hdc, oldFont);
 }
 
+// ----------------------------------------------------------------------------
+// Intestazione: cielo notturno, luna di vetro blu e linee della morte.
+// Tutto disegnato a codice, in coordinate logiche (96 DPI).
+// ----------------------------------------------------------------------------
+constexpr int HDR_H = 170;
+
+static const wchar_t* FirstFont(std::initializer_list<const wchar_t*> names) {
+    for (const wchar_t* n : names) {
+        Gdiplus::FontFamily f(n);
+        if (f.IsAvailable()) return n;
+    }
+    return L"Times New Roman";
+}
+
+static void DrawText2(Gdiplus::Graphics& g, const wchar_t* text, const wchar_t* face, float px, int style,
+                      float x, float y, Gdiplus::Color color) {
+    Gdiplus::FontFamily fam(face);
+    Gdiplus::Font font(&fam, px, style, Gdiplus::UnitPixel);
+    Gdiplus::SolidBrush br(color);
+    g.DrawString(text, -1, &font, Gdiplus::PointF(x, y), Gdiplus::StringFormat::GenericTypographic(), &br);
+}
+
+static void PaintHeader(HDC hdc, int width) {
+    using namespace Gdiplus;
+    Graphics g(hdc);
+    g.SetSmoothingMode(SmoothingModeAntiAlias);
+    g.SetTextRenderingHint(TextRenderingHintAntiAliasGridFit);
+    const float k = g_app.dpi / 96.0f;
+    g.ScaleTransform(k, k);
+    const float W = width / k, H = static_cast<float>(HDR_H);
+
+    LinearGradientBrush sky(PointF(0, 0), PointF(0, H), Color(255, 4, 6, 20), Color(255, 24, 40, 92));
+    g.FillRectangle(&sky, 0.0f, 0.0f, W, H);
+
+    // Stelle (posizioni fisse)
+    unsigned seed = 1999;
+    auto rnd = [&seed](int m) { seed = seed * 1103515245u + 12345u; return static_cast<int>((seed >> 16) % m); };
+    for (int i = 0; i < 90; ++i) {
+        SolidBrush star(Color(static_cast<BYTE>(60 + rnd(150)), 200, 220, 255));
+        const float d = 0.8f + rnd(10) / 8.0f;
+        const float sx = static_cast<float>(rnd(static_cast<int>(W))), sy = static_cast<float>(rnd(HDR_H - 8));
+        g.FillEllipse(&star, sx, sy, d, d);
+    }
+
+    // Luna di vetro blu con alone
+    const float mx = W - 104, my = 80, mr = 56;
+    for (int i = 14; i >= 1; --i) {
+        SolidBrush halo(Color(9, 100, 165, 255));
+        const float r = mr + i * 4.0f;
+        g.FillEllipse(&halo, mx - r, my - r, r * 2, r * 2);
+    }
+    GraphicsPath disc;
+    disc.AddEllipse(mx - mr, my - mr, mr * 2, mr * 2);
+    PathGradientBrush moon(&disc);
+    moon.SetCenterPoint(PointF(mx - 18, my - 20));
+    moon.SetCenterColor(Color(255, 240, 248, 255));
+    Color edge[] = { Color(255, 62, 118, 226) };
+    INT edgeCount = 1;
+    moon.SetSurroundColors(edge, &edgeCount);
+    g.FillPath(&moon, &disc);
+    const float crater[][3] = { {16, 8, 12}, {-6, 26, 8}, {24, -18, 7}, {-24, 6, 5} };
+    for (auto& c : crater) {
+        SolidBrush cb(Color(38, 30, 70, 170));
+        g.FillEllipse(&cb, mx + c[0] - c[2], my + c[1] - c[2], c[2] * 2, c[2] * 2);
+    }
+
+    // Frammenti di vetro
+    const float shard[][6] = {
+        {420, 36, 431, 30, 427, 52}, {452, 126, 468, 134, 455, 142}, {396, 104, 402, 92, 408, 108},
+        {628, 132, 640, 118, 644, 140}, {470, 18, 478, 26, 466, 30}, {352, 24, 357, 17, 360, 31} };
+    for (auto& t : shard) {
+        PointF pts[] = { {t[0], t[1]}, {t[2], t[3]}, {t[4], t[5]} };
+        SolidBrush fill(Color(70, 160, 200, 255));
+        Pen rim(Color(160, 215, 235, 255), 0.8f);
+        g.FillPolygon(&fill, pts, 3);
+        g.DrawPolygon(&rim, pts, 3);
+    }
+
+    // Linee della morte
+    auto deathLine = [&g](float x1, float y1, float x2, float y2) {
+        const int alpha[] = { 28, 60, 235 };
+        const float wid[] = { 8.0f, 3.5f, 1.2f };
+        for (int i = 0; i < 3; ++i) {
+            Pen pen(Color(static_cast<BYTE>(alpha[i]), 255, 40, 66), wid[i]);
+            pen.SetStartCap(LineCapTriangle);
+            pen.SetEndCap(LineCapTriangle);
+            PointF pts[] = { {x1, y1}, {x1 + (x2 - x1) * 0.34f + 5, y1 + (y2 - y1) * 0.34f},
+                             {x1 + (x2 - x1) * 0.68f - 4, y1 + (y2 - y1) * 0.68f}, {x2, y2} };
+            g.DrawLines(&pen, pts, 4);
+        }
+    };
+    deathLine(W - 214, 156, W - 34, 8);
+    deathLine(W - 168, 10, W - 66, 164);
+
+    // Titoli
+    const wchar_t* jp = FirstFont({ L"Yu Mincho", L"MS Mincho", L"Noto Serif CJK JP", L"SimSun" });
+    const wchar_t* serif = FirstFont({ L"Cambria", L"Georgia", L"Liberation Serif" });
+    DrawText2(g, L"\u6708\u59EB", jp, 58, FontStyleRegular, 26, 14, Color(90, 90, 160, 255));
+    DrawText2(g, L"\u6708\u59EB", jp, 58, FontStyleRegular, 24, 12, Color(255, 240, 246, 255));
+    DrawText2(g, L"TSUKIHIME", serif, 30, FontStyleBold, 160, 24, Color(255, 240, 246, 255));
+    DrawText2(g, L"\u2013A piece of blue glass moon\u2013", serif, 14, FontStyleItalic, 161, 59, Color(255, 143, 188, 255));
+    Pen rule(Color(200, 196, 33, 61), 1.0f);
+    g.DrawLine(&rule, 26.0f, 94.0f, 356.0f, 94.0f);
+    DrawText2(g, L"Installer Patch Italiana  \u2022  Testi, Menu e UI", serif, 14, FontStyleRegular, 26, 104, Color(255, 180, 198, 232));
+
+    // Versione
+    GraphicsPath pill;
+    pill.AddArc(26.0f, 130.0f, 24.0f, 24.0f, 90, 180);
+    pill.AddArc(140.0f, 130.0f, 24.0f, 24.0f, 270, 180);
+    pill.CloseFigure();
+    SolidBrush pillFill(Color(190, 110, 14, 34));
+    Pen pillRim(Color(255, 235, 70, 92), 1.0f);
+    g.FillPath(&pillFill, &pill);
+    g.DrawPath(&pillRim, &pill);
+    DrawText2(g, L"Versione 2.0", serif, 14, FontStyleBold, 56, 134, Color(255, 255, 232, 236));
+
+    LinearGradientBrush base(PointF(0, 0), PointF(W, 0), Color(255, 78, 140, 255), Color(255, 224, 40, 70));
+    g.FillRectangle(&base, 0.0f, H - 2, W, 2.0f);
+}
+
+// Barra di avanzamento: luce lunare che cresce, con una piccola luna in testa
+static LRESULT CALLBACK MoonProgressSubclass(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp,
+                                             UINT_PTR id, DWORD_PTR) {
+    if (msg == WM_ERASEBKGND) return 1;
+    if (msg == WM_PAINT) {
+        using namespace Gdiplus;
+        PAINTSTRUCT ps{};
+        HDC dc = BeginPaint(hwnd, &ps);
+        RECT rc{};
+        GetClientRect(hwnd, &rc);
+        HDC mem = CreateCompatibleDC(dc);
+        HBITMAP bmp = CreateCompatibleBitmap(dc, rc.right, rc.bottom);
+        HGDIOBJ old = SelectObject(mem, bmp);
+        FillRect(mem, &rc, g_app.hBrBg);
+        FillRoundRect(mem, rc, rc.bottom, CLR_CARD, CLR_BORDER);
+        const int pos = static_cast<int>(SendMessageW(hwnd, PBM_GETPOS, 0, 0));
+        if (pos > 0) {
+            Graphics g(mem);
+            g.SetSmoothingMode(SmoothingModeAntiAlias);
+            const float h = static_cast<float>(rc.bottom - 4);
+            const float w = h + (rc.right - 4 - h) * (pos > 100 ? 100 : pos) / 100.0f;
+            GraphicsPath bar;
+            bar.AddArc(2.0f, 2.0f, h, h, 90, 180);
+            bar.AddArc(2.0f + w - h, 2.0f, h, h, 270, 180);
+            bar.CloseFigure();
+            LinearGradientBrush fill(PointF(0, 0), PointF(w + 4, 0), Color(255, 40, 76, 170), Color(255, 180, 214, 255));
+            g.FillPath(&fill, &bar);
+            SolidBrush head(Color(255, 238, 246, 255));
+            g.FillEllipse(&head, 2.0f + w - h, 2.0f, h, h);
+        }
+        BitBlt(dc, 0, 0, rc.right, rc.bottom, mem, 0, 0, SRCCOPY);
+        SelectObject(mem, old);
+        DeleteObject(bmp);
+        DeleteDC(mem);
+        EndPaint(hwnd, &ps);
+        return 0;
+    }
+    if (msg == WM_NCDESTROY) RemoveWindowSubclass(hwnd, MoonProgressSubclass, id);
+    const LRESULT res = DefSubclassProc(hwnd, msg, wp, lp);
+    if (msg == PBM_SETPOS) InvalidateRect(hwnd, nullptr, FALSE);
+    return res;
+}
+
 static void PaintWindow(HWND hwnd) {
     PAINTSTRUCT ps{};
     HDC hdc = BeginPaint(hwnd, &ps);
     RECT cli{};
     GetClientRect(hwnd, &cli);
 
-    FillRect(hdc, &cli, g_app.hBrBg);
+    // Doppio buffer per evitare sfarfallii
+    HDC mem = CreateCompatibleDC(hdc);
+    HBITMAP hdrBmp = CreateCompatibleBitmap(hdc, cli.right, S(HDR_H));
+    HGDIOBJ oldBmp = SelectObject(mem, hdrBmp);
+    PaintHeader(mem, cli.right);
+    BitBlt(hdc, 0, 0, cli.right, S(HDR_H), mem, 0, 0, SRCCOPY);
+    SelectObject(mem, oldBmp);
+    DeleteObject(hdrBmp);
+    DeleteDC(mem);
 
-    // Top Header Banner
-    int hdrH = S(86);
-    RECT hdrRc{ 0, 0, cli.right, hdrH };
-    HBRUSH hHdr = CreateSolidBrush(CLR_HEADER);
-    FillRect(hdc, &hdrRc, hHdr);
-    DeleteObject(hHdr);
+    RECT body{ 0, S(HDR_H), cli.right, cli.bottom };
+    FillRect(hdc, &body, g_app.hBrBg);
 
-    // Crimson bottom accent stripe
-    RECT stripe{ 0, hdrH - S(2), cli.right, hdrH };
-    HBRUSH hAcc = CreateSolidBrush(CLR_ACCENT);
-    FillRect(hdc, &stripe, hAcc);
-    DeleteObject(hAcc);
-
-    // Minimalist Crescent Moon emblem on left
-    int cx = S(46), cy = S(42), r = S(20);
-    HBRUSH moonBr = CreateSolidBrush(CLR_ACCENT);
-    HPEN nullPen = static_cast<HPEN>(GetStockObject(NULL_PEN));
-    HGDIOBJ oldBr = SelectObject(hdc, moonBr);
-    HGDIOBJ oldPen = SelectObject(hdc, nullPen);
-    Ellipse(hdc, cx - r, cy - r, cx + r, cy + r);
-
-    HBRUSH cutBr = CreateSolidBrush(CLR_HEADER);
-    SelectObject(hdc, cutBr);
-    Ellipse(hdc, cx - r + S(9), cy - r - S(3), cx + r + S(9), cy + r - S(3));
-    SelectObject(hdc, oldBr);
-    SelectObject(hdc, oldPen);
-    DeleteObject(moonBr);
-    DeleteObject(cutBr);
-
-    // Header Title & Subtitle
     SetBkMode(hdc, TRANSPARENT);
-    HGDIOBJ oldFont = SelectObject(hdc, g_app.hFontTitle);
-    SetTextColor(hdc, RGB(246, 248, 252));
-    RECT titleRc{ S(80), S(16), cli.right - S(190), S(48) };
-    DrawTextW(hdc, L"TSUKIHIME REMAKE", -1, &titleRc, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
-
-    SelectObject(hdc, g_app.hFontSub);
-    SetTextColor(hdc, CLR_TEXT_MUTED);
-    RECT subRc{ S(80), S(47), cli.right - S(190), S(70) };
-    DrawTextW(hdc, L"Installer Patch Italiana  \u2022  Testi, Menu e UI", -1, &subRc, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
-
-    // Right-aligned version pill
-    RECT pillRc{ cli.right - S(178), S(28), cli.right - S(24), S(56) };
-    FillRoundRect(hdc, pillRc, S(14), CLR_CARD, CLR_BORDER);
-    SelectObject(hdc, g_app.hFontBadge);
-    SetTextColor(hdc, RGB(215, 222, 236));
-    DrawTextW(hdc, L"Patch ITA \u2022 Completa", -1, &pillRc, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
+    HGDIOBJ oldFont = SelectObject(hdc, g_app.hFontUIBold);
 
     // Section Label
     SelectObject(hdc, g_app.hFontUIBold);
     SetTextColor(hdc, CLR_TEXT);
-    RECT sec1{ S(24), S(100), S(360), S(122) };
+    RECT sec1{ S(24), S(184), S(360), S(206) };
     DrawTextW(hdc, L"Cartella di gioco (Tsukihime-win-x64)", -1, &sec1, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
 
     // Subtle border around Path Edit and Log Edit
@@ -1331,14 +1467,14 @@ static LRESULT CALLBACK MainWndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
 
             g_app.hPayloadStatus = CreateWindowExW(
                 0, L"STATIC", L"", WS_CHILD | WS_VISIBLE | SS_RIGHT,
-                S(350), S(102), S(286), S(20), hwnd,
+                S(350), S(186), S(286), S(20), hwnd,
                 reinterpret_cast<HMENU>(IDC_PAYLOAD_STATUS), g_app.hInst, nullptr);
             SendMessageW(g_app.hPayloadStatus, WM_SETFONT, reinterpret_cast<WPARAM>(g_app.hFontBadge), TRUE);
 
             g_app.hPathEdit = CreateWindowExW(
                 0, L"EDIT", initialPath.c_str(),
                 WS_CHILD | WS_VISIBLE | WS_TABSTOP | ES_AUTOHSCROLL,
-                S(25), S(127), S(502), S(28), hwnd,
+                S(25), S(211), S(502), S(28), hwnd,
                 reinterpret_cast<HMENU>(IDC_PATH_EDIT), g_app.hInst, nullptr);
             SendMessageW(g_app.hPathEdit, WM_SETFONT, reinterpret_cast<WPARAM>(g_app.hFontUI), TRUE);
             SendMessageW(g_app.hPathEdit, EM_SETMARGINS, EC_LEFTMARGIN | EC_RIGHTMARGIN, MAKELPARAM(S(6), S(6)));
@@ -1346,77 +1482,82 @@ static LRESULT CALLBACK MainWndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
             g_app.hBrowseBtn = CreateWindowExW(
                 0, L"BUTTON", L"Sfoglia...",
                 WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_OWNERDRAW,
-                S(538), S(126), S(98), S(30), hwnd,
+                S(538), S(210), S(98), S(30), hwnd,
                 reinterpret_cast<HMENU>(IDC_BROWSE_BTN), g_app.hInst, nullptr);
             SetWindowSubclass(g_app.hBrowseBtn, HoverBtnSubclass, 1, 0);
 
             g_app.hPathStatus = CreateWindowExW(
                 0, L"STATIC", L"", WS_CHILD | WS_VISIBLE,
-                S(24), S(162), S(612), S(20), hwnd,
+                S(24), S(246), S(612), S(20), hwnd,
                 reinterpret_cast<HMENU>(IDC_PATH_STATUS), g_app.hInst, nullptr);
             SendMessageW(g_app.hPathStatus, WM_SETFONT, reinterpret_cast<WPARAM>(g_app.hFontBadge), TRUE);
 
             g_app.hChkUpdate = CreateWindowExW(
                 0, L"BUTTON", L"Disattiva cartella AppData\\Tsukihime\\update (consigliato per mostrare ITALIANO)",
                 WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_OWNERDRAW,
-                S(24), S(194), S(612), S(26), hwnd,
+                S(24), S(278), S(612), S(26), hwnd,
                 reinterpret_cast<HMENU>(IDC_CHK_UPDATE), g_app.hInst, nullptr);
             SetWindowSubclass(g_app.hChkUpdate, HoverBtnSubclass, 2, 0);
 
             g_app.hChkBackup = CreateWindowExW(
                 0, L"BUTTON", L"Crea backup automatico dei file esistenti prima di installare",
                 WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_OWNERDRAW,
-                S(24), S(224), S(612), S(26), hwnd,
+                S(24), S(308), S(612), S(26), hwnd,
                 reinterpret_cast<HMENU>(IDC_CHK_BACKUP), g_app.hInst, nullptr);
             SetWindowSubclass(g_app.hChkBackup, HoverBtnSubclass, 3, 0);
 
             g_app.hProgLabel = CreateWindowExW(
                 0, L"STATIC", L"Pronto per l'installazione.", WS_CHILD | WS_VISIBLE,
-                S(24), S(264), S(520), S(20), hwnd,
+                S(24), S(348), S(520), S(20), hwnd,
                 reinterpret_cast<HMENU>(IDC_PROGRESS_LABEL), g_app.hInst, nullptr);
             SendMessageW(g_app.hProgLabel, WM_SETFONT, reinterpret_cast<WPARAM>(g_app.hFontUI), TRUE);
 
             g_app.hProgPct = CreateWindowExW(
                 0, L"STATIC", L"0%", WS_CHILD | WS_VISIBLE | SS_RIGHT,
-                S(556), S(264), S(80), S(20), hwnd,
+                S(556), S(348), S(80), S(20), hwnd,
                 reinterpret_cast<HMENU>(IDC_PROGRESS_PCT), g_app.hInst, nullptr);
             SendMessageW(g_app.hProgPct, WM_SETFONT, reinterpret_cast<WPARAM>(g_app.hFontUIBold), TRUE);
 
             g_app.hProgress = CreateWindowExW(
                 0, PROGRESS_CLASSW, nullptr, WS_CHILD | WS_VISIBLE | PBS_SMOOTH,
-                S(24), S(288), S(612), S(16), hwnd,
+                S(24), S(372), S(612), S(16), hwnd,
                 reinterpret_cast<HMENU>(IDC_PROGRESS_BAR), g_app.hInst, nullptr);
-            DisableVisualTheme(g_app.hProgress);
             SendMessageW(g_app.hProgress, PBM_SETRANGE, 0, MAKELPARAM(0, 100));
-            SendMessageW(g_app.hProgress, PBM_SETBARCOLOR, 0, static_cast<LPARAM>(CLR_ACCENT));
-            SendMessageW(g_app.hProgress, PBM_SETBKCOLOR, 0, static_cast<LPARAM>(CLR_CARD));
+            SetWindowSubclass(g_app.hProgress, MoonProgressSubclass, 7, 0);
 
             g_app.hLogEdit = CreateWindowExW(
                 0, L"EDIT", L"",
                 WS_CHILD | WS_VISIBLE | WS_VSCROLL | ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL,
-                S(25), S(318), S(610), S(156), hwnd,
+                S(25), S(402), S(610), S(140), hwnd,
                 reinterpret_cast<HMENU>(IDC_LOG_EDIT), g_app.hInst, nullptr);
             SendMessageW(g_app.hLogEdit, WM_SETFONT, reinterpret_cast<WPARAM>(g_app.hFontMono), TRUE);
+            // Barra di scorrimento scura (ignorata sulle versioni di Windows che non la supportano)
+            if (HMODULE hUx = LoadLibraryW(L"uxtheme.dll")) {
+                using SetThemeFn = HRESULT(WINAPI*)(HWND, LPCWSTR, LPCWSTR);
+                auto fn = reinterpret_cast<SetThemeFn>(reinterpret_cast<void*>(GetProcAddress(hUx, "SetWindowTheme")));
+                if (fn) fn(g_app.hLogEdit, L"DarkMode_Explorer", nullptr);
+                FreeLibrary(hUx);
+            }
             SendMessageW(g_app.hLogEdit, EM_SETMARGINS, EC_LEFTMARGIN | EC_RIGHTMARGIN, MAKELPARAM(S(6), S(6)));
 
             g_app.hUninstallBtn = CreateWindowExW(
                 0, L"BUTTON", L"Disinstalla Patch",
                 WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_OWNERDRAW,
-                S(24), S(492), S(156), S(38), hwnd,
+                S(24), S(560), S(156), S(38), hwnd,
                 reinterpret_cast<HMENU>(IDC_UNINSTALL_BTN), g_app.hInst, nullptr);
             SetWindowSubclass(g_app.hUninstallBtn, HoverBtnSubclass, 4, 0);
 
             g_app.hLaunchBtn = CreateWindowExW(
                 0, L"BUTTON", L"Avvia Gioco",
                 WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_OWNERDRAW,
-                S(320), S(492), S(124), S(38), hwnd,
+                S(320), S(560), S(124), S(38), hwnd,
                 reinterpret_cast<HMENU>(IDC_LAUNCH_BTN), g_app.hInst, nullptr);
             SetWindowSubclass(g_app.hLaunchBtn, HoverBtnSubclass, 5, 0);
 
             g_app.hInstallBtn = CreateWindowExW(
                 0, L"BUTTON", L"Installa Patch ITA",
                 WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_OWNERDRAW,
-                S(456), S(492), S(180), S(38), hwnd,
+                S(456), S(560), S(180), S(38), hwnd,
                 reinterpret_cast<HMENU>(IDC_INSTALL_BTN), g_app.hInst, nullptr);
             SetWindowSubclass(g_app.hInstallBtn, HoverBtnSubclass, 6, 0);
 
@@ -1613,13 +1754,18 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE, LPSTR, int nCmdShow) {
 
     g_app.hInst = hInstance;
 
+    Gdiplus::GdiplusStartupInput gdipInput;
+    ULONG_PTR gdipToken = 0;
+    Gdiplus::GdiplusStartup(&gdipToken, &gdipInput, nullptr);
+
     const wchar_t* kClassName = L"TsukihimeItaInstallerWnd";
     WNDCLASSEXW wc{};
     wc.cbSize = sizeof(wc);
     wc.lpfnWndProc = MainWndProc;
     wc.hInstance = hInstance;
     wc.hCursor = LoadCursorW(nullptr, IDC_ARROW);
-    wc.hIcon = LoadIconW(nullptr, IDI_APPLICATION);
+    wc.hIcon = LoadIconW(hInstance, MAKEINTRESOURCEW(101));
+    if (!wc.hIcon) wc.hIcon = LoadIconW(nullptr, IDI_APPLICATION);
     wc.hbrBackground = nullptr;
     wc.lpszClassName = kClassName;
     if (!RegisterClassExW(&wc)) {
@@ -1629,7 +1775,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE, LPSTR, int nCmdShow) {
 
     g_app.dpi = GetEffectiveDpi(nullptr);
     DWORD style = WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX;
-    RECT rc{ 0, 0, S(660), S(554) };
+    RECT rc{ 0, 0, S(660), S(622) };
     AdjustWindowRectEx(&rc, style, FALSE, 0);
     int winW = rc.right - rc.left;
     int winH = rc.bottom - rc.top;
@@ -1655,6 +1801,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE, LPSTR, int nCmdShow) {
         }
     }
 
+    Gdiplus::GdiplusShutdown(gdipToken);
     CoUninitialize();
     return static_cast<int>(msg.wParam);
 }
